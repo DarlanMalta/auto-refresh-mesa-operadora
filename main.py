@@ -1,4 +1,6 @@
 from selenium import webdriver
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 import time
 
 URL_PAINEL = "http://192.168.88.195/painel/index.php?action=listar"
@@ -10,9 +12,12 @@ driver = webdriver.Chrome()
 print("Abrindo painel para login...")
 driver.get(URL_PAINEL)
 
-input("Faça o login MANUALMENTE e pressione ENTER...")
+print("Aguardando login ser concluído...")
+WebDriverWait(driver, 300).until(
+    EC.url_contains("/painel/index.php")
+)
 
-print("Indo para Mesa Operadora...")
+print("Login detectado. Indo para Mesa Operadora...")
 driver.get(URL_MESA)
 
 while True:
